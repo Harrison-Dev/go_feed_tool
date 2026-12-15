@@ -8,7 +8,7 @@ RUN gofmt -d cmd internal && test -z "$(gofmt -l cmd internal)"
 RUN go test ./internal/handler ./cmd/server && go vet ./internal/handler ./cmd/server
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/feed-tool ./cmd/server
 
-FROM alpine:3.22.6@sha256:5291449c3df73caf6ed85e649dec1b9e818b39a5d8c871e97afc13e9cd5e8fa8
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 # Base stays digest-pinned; pick up Alpine security fixes released since the base was built.
 RUN apk upgrade --no-cache
 RUN apk add --no-cache ca-certificates tzdata
